@@ -33,7 +33,7 @@ jobs:
           npx --yes create-expo-app@latest AvvariSilksApp --template blank-typescript
           cp App.tsx AvvariSilksApp/App.tsx
           cd AvvariSilksApp
-          npx expo install @react-native-async-storage/async-storage @expo/vector-icons
+          npx expo install @react-native-async-storage/async-storage
           node -e '
             const fs = require("fs");
             const j = JSON.parse(fs.readFileSync("app.json", "utf8"));
@@ -43,6 +43,8 @@ jobs:
             fs.writeFileSync("app.json", JSON.stringify(j, null, 2));
           '
           npx expo prebuild -p android --non-interactive
+          sed -i 's/android.enableMinifyInReleaseBuilds=true/android.enableMinifyInReleaseBuilds=false/g' android/gradle.properties
+          sed -i 's/android.enableShrinkResourcesInReleaseBuilds=true/android.enableShrinkResourcesInReleaseBuilds=false/g' android/gradle.properties
           chmod +x android/gradlew
           cd android
           ./gradlew assembleRelease
